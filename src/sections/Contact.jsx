@@ -1,7 +1,9 @@
+import { useLanguage } from "../context/LanguageContext";
 import { motion } from "framer-motion";
 import { FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa";
 
 function Contact() {
+  const { t } = useLanguage();
   return (
     <section id="contact" className="py-20 px-6">
       <div className="max-w-6xl mx-auto">
@@ -12,11 +14,11 @@ function Contact() {
           viewport={{ once: true }}
           className="text-5xl font-bold text-center"
         >
-          Contact Me
+          {t.contact}
         </motion.h2>
 
         <p className="text-center text-slate-400 mt-4 mb-16">
-          Feel free to contact me for any project or job opportunity.
+          {t.contactText}
         </p>
 
         <div className="grid md:grid-cols-2 gap-12">
@@ -28,7 +30,7 @@ function Contact() {
             viewport={{ once: true }}
           >
             <h3 className="text-3xl font-bold mb-8">
-              Let's Connect
+              {t.connect}
             </h3>
 
             <div className="space-y-6">
@@ -39,7 +41,7 @@ function Contact() {
                   <a
                   href="mailto:amrashraf1600@gmail.com"
                   className="hover:text-blue-400 transition"
-                  >send Email</a></span>
+                  >{t.email}</a></span>
               </div>
 
               <div className="flex items-center gap-4">
@@ -79,26 +81,26 @@ function Contact() {
 
             <input
               type="text"
-              placeholder="Your Name"
+              placeholder={t.name}
               className="w-full bg-slate-800 rounded-xl p-4 outline-none focus:ring-2 focus:ring-blue-500"
             />
 
             <input
               type="email"
-              placeholder="Your Email"
+              placeholder={t.mail}
               className="w-full bg-slate-800 rounded-xl p-4 outline-none focus:ring-2 focus:ring-blue-500"
             />
 
             <textarea
               rows="6"
-              placeholder="Your Message"
+              placeholder={t.message}
               className="w-full bg-slate-800 rounded-xl p-4 outline-none resize-none focus:ring-2 focus:ring-blue-500"
             />
 
             <button
               className="w-full bg-blue-600 hover:bg-blue-700 transition py-4 rounded-xl font-semibold"
             >
-              Send Message
+              {t.send}
             </button>
 
           </motion.form>

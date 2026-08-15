@@ -1,6 +1,8 @@
+import { useLanguage } from "../context/LanguageContext";
 import { FaGithub } from "react-icons/fa";
 
 const ProjectsCard = ({ project }) => {
+  const { t } = useLanguage();
   return (
     <div className="bg-slate-800 rounded-xl overflow-hidden shadow-lg hover:scale-105 duration-300">
 
@@ -41,7 +43,7 @@ const ProjectsCard = ({ project }) => {
               rel="noopener noreferrer"
               className="bg-white text-black hover:bg-gray-200 px-5 py-2 rounded-lg transition"
             >
-              Live Demo
+              {t.live}
             </a>
           )}
 

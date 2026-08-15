@@ -1,8 +1,10 @@
+import { useLanguage } from "../context/LanguageContext";
 import profile from "../assets/images/profile.png";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { TypeAnimation } from "react-type-animation";
 
 const Hero = () => {
+  const { t } = useLanguage();
   return (
     <section className="min-h-screen bg-slate-950 text-white flex items-center">
       <div className="max-w-7xl mx-auto px-6 w-full">
@@ -11,7 +13,7 @@ const Hero = () => {
           {/* Left Side */}
           <div>
             <p className="text-cyan-400 text-lg mb-2">
-              Hello, I'm
+              {t.hello}
             </p>
 
             <h1 className="text-5xl md:text-6xl font-bold mb-4">
@@ -19,14 +21,8 @@ const Hero = () => {
             </h1>
 
             <TypeAnimation
-              sequence={[
-                "Frontend Developer",
-                2000,
-                "React Developer",
-                2000,
-                "UI Developer",
-                2000,
-              ]}
+              key={t.roles.join("-")}
+              sequence={t.roles.flatMap((role) => [role, 2000])}
               wrapper="span"
               speed={50}
               repeat={Infinity}
@@ -34,8 +30,7 @@ const Hero = () => {
             />
 
             <p className="text-gray-400 mt-6 leading-8">
-              I build modern, responsive, and user-friendly web applications
-              using React, JavaScript, Tailwind CSS, and Bootstrap.
+            {t.hero}
             </p>
 
             <div className="flex gap-4 mt-8">
@@ -58,11 +53,11 @@ const Hero = () => {
               </a>
             </div>
 
-            <a
-              href="/cv"
-              className="inline-block mt-8 bg-cyan-500 hover:bg-cyan-600 px-8 py-3 rounded-lg font-semibold duration-300"
-            >
-              Download CV
+           <a
+           href="/Amr_Ashraf.pdf"
+           download="Amr_Ashraf-CV.pdf"
+           className="inline-block mt-8 bg-cyan-500 hover:bg-cyan-600 px-8 py-3 rounded-lg font-semibold duration-300">
+            {t.download}
             </a>
           </div>
 

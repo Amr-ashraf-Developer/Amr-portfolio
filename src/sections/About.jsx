@@ -1,7 +1,9 @@
+import { useLanguage } from "../context/LanguageContext";
 import { motion } from "framer-motion";
 import { FaCode, FaLaptopCode, FaRocket } from "react-icons/fa";
 
 function About() {
+  const { t } = useLanguage();
   const cards = [
     {
       icon: <FaCode size={30} />,
@@ -33,7 +35,7 @@ function About() {
           viewport={{ once: true }}
           className="text-5xl font-bold text-center mb-6"
         >
-          About Me
+          {t.about}
         </motion.h2>
 
         <motion.p
@@ -43,10 +45,7 @@ function About() {
           viewport={{ once: true }}
           className="text-slate-400 text-center max-w-3xl mx-auto leading-8"
         >
-          I am a passionate Frontend Developer who enjoys creating modern,
-          responsive, and user-friendly web applications using React.js and
-          Tailwind CSS. I love solving problems and continuously learning new
-          technologies.
+          {t.aboutText}
         </motion.p>
 
         <div className="grid md:grid-cols-3 gap-8 mt-16">

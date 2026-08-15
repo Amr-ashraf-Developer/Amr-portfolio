@@ -1,3 +1,4 @@
+import { useLanguage } from "../context/LanguageContext";
 import { motion } from "framer-motion";
 import {
   FaHtml5,
@@ -11,6 +12,7 @@ import {
 import { RiTailwindCssFill } from "react-icons/ri";
 
 function Skills() {
+  const { t } = useLanguage();
   const skills = [
     {
       name: "HTML5",
@@ -59,7 +61,7 @@ function Skills() {
           viewport={{ once: true }}
           className="text-5xl font-bold text-center mb-5"
         >
-          My Skills
+          {t.skills}
         </motion.h2>
 
         <motion.p
@@ -68,8 +70,7 @@ function Skills() {
           viewport={{ once: true }}
           className="text-center text-slate-400 max-w-2xl mx-auto mb-16"
         >
-          These are the technologies I use to build modern,
-          responsive and high-performance web applications.
+          {t.skillsText}
         </motion.p>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">

@@ -1,6 +1,7 @@
+
 import gym from "../assets/images/gym.png";
 import buildCon from "../assets/images/BuildCon.png";
-import reactStore from "../assets/images/react-store.png";
+import foodie from "../assets/images/foodie.png";
 
 const projects = [
   {
@@ -29,14 +30,14 @@ const projects = [
 
   {
     id: 3,
-    title: "React Store",
+    title: "foodie-restaurant-website",
     description:
-      "An e-commerce website built with React.",
-    image: reactStore,
+      "A modern React food ordering website with Egyptian and German services, multilingual support, country-based pricing, cart, favorites, and checkout.",
+    image: foodie,
     github:
-      "https://github.com/Amr-ashraf-Developer/react-store",
+      "https://github.com/Amr-ashraf-Developer/foodie-restaurant-website",
     live:
-      "https://react-store-nu.vercel.app/",
+      "https://foodie-restaurant-website-chi.vercel.app/",
   },
 ];
 
